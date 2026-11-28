@@ -49,13 +49,27 @@ export function GeneralPortfolioReport() {
     municipalities.reduce((acc, m) => acc + (m.biweeklyMeeting?.attendanceRate || 0), 0) / (totalMun || 1)
   )
 
-  // Medias das 4 dimensoes de maturidade em IA
-  const avgScores = {
-    gov: (municipalities.reduce((acc, m) => acc + (m.maturityScores?.dataGovernance || 0), 0) / totalMun).toFixed(1),
-    lgpd: (municipalities.reduce((acc, m) => acc + (m.maturityScores?.ethicsAndLGPD || 0), 0) / totalMun).toFixed(1),
-    tec: (municipalities.reduce((acc, m) => acc + (m.maturityScores?.technicalCapacity || 0), 0) / totalMun).toFixed(1),
-    app: (municipalities.reduce((acc, m) => acc + (m.maturityScores?.practicalApplication || 0), 0) / totalMun).toFixed(1),
+  // Medias das 4 dimensoes de maturidade em IA (escala 0 a 100)
+  const rawAvgScores = {
+    gov: municipalities.reduce((acc, m) => acc + (m.maturityScores?.dataGovernance || 0), 0) / (totalMun || 1),
+    lgpd: municipalities.reduce((acc, m) => acc + (m.maturityScores?.ethicsAndLGPD || 0), 0) / (totalMun || 1),
+    tec: municipalities.reduce((acc, m) => acc + (m.maturityScores?.technicalCapacity || 0), 0) / (totalMun || 1),
+    app: municipalities.reduce((acc, m) => acc + (m.maturityScores?.practicalApplication || 0), 0) / (totalMun || 1),
   }
+  const avgScores = {
+    gov: rawAvgScores.gov.toFixed(1),
+    lgpd: rawAvgScores.lgpd.toFixed(1),
+    tec: rawAvgScores.tec.toFixed(1),
+    app: rawAvgScores.app.toFixed(1),
+  }
+  const scoreDimensions = [
+    { key: 'gov', label: 'Governança de Dados', value: rawAvgScores.gov, formatted: avgScores.gov },
+    { key: 'lgpd', label: 'Ética & LGPD', value: rawAvgScores.lgpd, formatted: avgScores.lgpd },
+    { key: 'tec', label: 'Capacidade Técnica', value: rawAvgScores.tec, formatted: avgScores.tec },
+    { key: 'app', label: 'Aplicação Prática', value: rawAvgScores.app, formatted: avgScores.app },
+  ]
+  const highestDim = scoreDimensions.reduce((best, cur) => (cur.value > best.value ? cur : best), scoreDimensions[0])
+  const lowestDim = scoreDimensions.reduce((worst, cur) => (cur.value < worst.value ? cur : worst), scoreDimensions[0])
 
   // Contagem por etapa
   const stageCounts: Record<MunicipalityStage, number> = {
@@ -356,10 +370,10 @@ export function GeneralPortfolioReport() {
             </thead>
             <tbody>
               <tr>
-                <td style={{ textAlign: 'center', fontWeight: 800 }}>{avgScores.gov} / 10</td>
-                <td style={{ textAlign: 'center', fontWeight: 800 }}>{avgScores.lgpd} / 10</td>
-                <td style={{ textAlign: 'center', fontWeight: 800 }}>{avgScores.tec} / 10</td>
-                <td style={{ textAlign: 'center', fontWeight: 800 }}>{avgScores.app} / 10</td>
+                <td style={{ textAlign: 'center', fontWeight: 800 }}>{avgScores.gov} / 100</td>
+                <td style={{ textAlign: 'center', fontWeight: 800 }}>{avgScores.lgpd} / 100</td>
+                <td style={{ textAlign: 'center', fontWeight: 800 }}>{avgScores.tec} / 100</td>
+                <td style={{ textAlign: 'center', fontWeight: 800 }}>{avgScores.app} / 100</td>
                 <td style={{ textAlign: 'center' }}>{regionCounts.Norte} mun.</td>
                 <td style={{ textAlign: 'center' }}>{regionCounts.Nordeste} mun.</td>
                 <td style={{ textAlign: 'center' }}>{regionCounts['Centro-Oeste']} mun.</td>
@@ -370,7 +384,7 @@ export function GeneralPortfolioReport() {
           </table>
           <div className="print-dossier__text-box" style={{ marginTop: '2pt' }}>
             <p>
-              <strong>Diagnóstico Sintético da Carteira:</strong> A dimensão de Ética & LGPD apresenta o maior índice médio ({avgScores.lgpd}/10), refletindo a maturidade prévia dos municípios em salvaguardas regulatórias. A dimensão de Capacidade Técnica ({avgScores.tec}/10) constitui o principal gargalo formativo, demandando suporte direcionado na estruturação de dados públicos antes da escalada de modelos preditivos.
+              <strong>Diagnóstico Sintético da Carteira:</strong> A dimensão de {highestDim.label} registra a maior média ({highestDim.formatted}/100), enquanto {lowestDim.label} apresenta o menor índice ({lowestDim.formatted}/100), indicando a frente prioritária de suporte técnico nas oficinas do ciclo.
             </p>
           </div>
         </section>
@@ -455,7 +469,7 @@ export function GeneralPortfolioReport() {
             <h2 className="print-dossier__section-title">VI. PARECER ANALÍTICO DA FACILITAÇÃO NACIONAL & DIRETRIZES OPERACIONAIS</h2>
             <div className="print-dossier__text-box">
               <p>
-                <strong>Diagnóstico Operacional Integrado:</strong> A carteira nacional de 40 municípios do programa de transformação digital e IA demonstra ritmo acelerado de maturação, com {Math.round(((stageCounts.formacao + stageCounts.multiplicacao + stageCounts.concluido) / totalMun) * 100)}% dos municípios já integrados às oficinas de formação ou aos ciclos práticos de multiplicação interna. A taxa média de assiduidade de {avgAttendance}% nos encontros quinzenais confirma o engajamento contínuo dos pontos focais municipais. Como diretriz prioritária para o próximo ciclo, recomenda-se a intensificação das mentorias técnicas na dimensão de Capacidade Técnica ({avgScores.tec}/10) e a consolidação dos repositórios compartilhados para mitigar riscos de descontinuidade administrativa.
+                <strong>Diagnóstico Operacional Integrado:</strong> A carteira de {totalMun} municípios mantém execução ativa, com {Math.round(((stageCounts.formacao + stageCounts.multiplicacao + stageCounts.concluido) / (totalMun || 1)) * 100)}% das prefeituras nas etapas de formação, multiplicação interna ou ciclo concluído. A assiduidade média de {avgAttendance}% nos encontros quinzenais reflete o acompanhamento contínuo dos articuladores locais. Como prioridade para o próximo ciclo, recomenda-se reforçar mentorias na dimensão de {lowestDim.label} ({lowestDim.formatted}/100) e consolidar os repositórios compartilhados para reduzir riscos de descontinuidade.
               </p>
             </div>
           </section>
@@ -467,7 +481,7 @@ export function GeneralPortfolioReport() {
             <h2 className="print-dossier__section-title">V. PARECER EXECUTIVO & CHANCELAMENTO INSTITUCIONAL</h2>
             <div className="print-dossier__text-box">
               <p>
-                A carteira nacional de 40 municípios em gestão de inovação e IA demonstra progresso operacional acelerado, com {Math.round(((stageCounts.formacao + stageCounts.multiplicacao + stageCounts.concluido) / totalMun) * 100)}% dos municípios já integrados às oficinas de formação ou estágios avançados de multiplicação. A assiduidade média nos encontros quinzenais atinge {avgAttendance}%, ratificando o alto compromisso dos articuladores locais e a perenidade dos 10 multiplicadores indicados por cada município.
+                A carteira de {totalMun} municípios avança nas etapas do programa, com {Math.round(((stageCounts.formacao + stageCounts.multiplicacao + stageCounts.concluido) / (totalMun || 1)) * 100)}% das prefeituras em oficinas de formação, multiplicação interna ou ciclo concluído. A assiduidade média nos encontros quinzenais é de {avgAttendance}%, sustentando a atuação dos articuladores locais e dos 10 multiplicadores indicados por município.
               </p>
             </div>
 
@@ -574,7 +588,7 @@ export function GeneralPortfolioReport() {
               <h2 className="print-dossier__section-title">VIII. TERMO DE CIÊNCIA E VALIDAÇÃO DA COORDENAÇÃO NACIONAL</h2>
               <div className="print-dossier__text-box">
                 <p>
-                  Certificamos que as métricas aqui expostas representam com exatidão o estado operacional da carteira de 40 municípios participantes do ciclo de transformação digital e inteligência artificial. A facilitação contínua assegura a integridade metodológica e o alcance das metas de capacitação e inovação pública pactuadas com os gestores municipais.
+                  As métricas consolidadas neste relatório refletem o registro operacional da carteira de {totalMun} municípios acompanhados no ciclo de transformação digital e inteligência artificial, servindo de base para o alinhamento de prazos e prioridades com os gestores municipais.
                 </p>
               </div>
 
