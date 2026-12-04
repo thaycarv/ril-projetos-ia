@@ -15,45 +15,38 @@ O sistema organiza o acompanhamento simultâneo de **40 municípios brasileiros*
 
 ---
 
-## Decisões de Design, Arquitetura e Governança
+## Estrutura e Funcionalidades Principais
 
-Todas as diretrizes de interface e experiência foram alinhadas para proporcionar clareza executiva e eliminar ruídos visuais:
+A interface foi estruturada para oferecer leitura executiva rápida da carteira municipal:
 
-### 1. Nomenclaturas e Estrutura de Navegação
-* **Alternador do Topo:** Rótulos diretos e objetivos: **Visão Geral** (Kanban interativo da carteira) e **Municípios** (Ficha executiva do município).
-* **Subtítulo Institucional:** Definido como `Gestão e facilitação municipal.` logo abaixo da marca *Portfólio Ágil IA*.
-* **Contador de Monitoramento:** Rodapé da barra lateral formatado em duas linhas para máxima legibilidade:
-  > **Acompanhamento:**  
-  > **40 municípios**
-* **Papéis Estratégicos nos Municípios:**
-  * **Liderança institucional:** autoridade máxima do município ou secretário(a) patrocinador(a) da iniciativa (substituindo o antigo termo "Patrocinador").
-  * **Articulador(a) local:** ponto de contato operacional e facilitador técnico interno na prefeitura (substituindo o antigo termo "Ponto Focal").
+### 1. Navegação e Papéis Municipais
+* **Visões Principais:** alternador direto entre **Visão Geral** (Kanban interativo da carteira) e **Municípios** (ficha executiva individual).
+* **Contador de Monitoramento:** rodapé da barra lateral exibindo o total de **40 municípios** acompanhados.
+* **Papéis nos Municípios:**
+  * **Liderança institucional:** autoridade máxima do município ou secretário(a) responsável pelo patrocínio da iniciativa.
+  * **Articulador(a) local:** ponto de contato operacional e facilitador técnico interno na prefeitura.
 
-### 2. Selo Informativo de Etapa (Fim do Controle Burocrático)
-* O antigo menu suspenso de seleção manual de etapa foi substituído por um **Selo de Marco de Etapa** com ícone temático:
-  `Etapa no Programa: [X. Nome da Etapa Atual]`
-* A mudança elimina cliques sem efeito prático na tela e consolida a ficha como um instrumento analítico em tempo real.
+### 2. Marco de Etapa no Programa
+* Cada ficha exibe um **Selo de Marco de Etapa** com ícone temático no formato `Etapa no Programa: [X. Nome da Etapa Atual]`, consolidando o estágio real de avanço na jornada.
 
-### 3. Ficha Executiva Despoluída e Janela Modal das 10 Lideranças
-* O grid estático com 10 cartões permanentes foi retirado do centro da página para evitar poluição visual.
-* No rodapé da ficha, foi inserida uma barra com o botão **Equipe de 10 Lideranças Municipais (10 multiplicadores)**.
-* Ao clicar, abre-se uma **janela flutuante modal (balão de informação)** que sobrepõe a tela suavemente sem alterar a estrutura da página.
-* **Contatos úteis e completos para cada multiplicador:**
+### 3. Ficha Executiva e Modal das 10 Lideranças
+* No rodapé da ficha municipal, o botão **Equipe de 10 Lideranças Municipais (10 multiplicadores)** abre uma janela modal com a equipe completa, mantendo a ficha principal limpa.
+* **Dados de cada multiplicador:**
   * **Nome, Cargo e Secretaria/Órgão**.
   * **Nível de Engajamento** (Alto, Médio, Baixo).
-  * **E-mail governamental:** gerado no padrão oficial (`nome.sobrenome@cidade.uf.gov.br`), com link clicável `mailto:`.
-  * **Telefone e WhatsApp:** gerado com DDD real do estado correspondente no padrão `(XX) 9XXXX-XXXX`, com link clicável `tel:`.
-* Fechamento simplificado via botão `X`, botão `Fechar janela`, clique no fundo desfocado ou tecla `Esc`.
+  * **E-mail institucional:** padrão oficial (`nome.sobrenome@cidade.uf.gov.br`), com link `mailto:`.
+  * **Telefone e WhatsApp:** DDD correspondente ao estado no padrão `(XX) 9XXXX-XXXX`, com link `tel:`.
+* Fechamento via botão `X`, botão `Fechar janela`, clique fora do modal ou tecla `Esc`.
 
 ### 4. Relatório Executivo do Município em PDF
-* Posicionado logo abaixo do selo de etapa, o botão **Baixar / Imprimir Relatório (PDF)** permite a exportação imediata do diagnóstico.
+* O botão **Baixar / Imprimir Relatório (PDF)** exporta o diagnóstico completo do município.
 * Folha de estilo de impressão dedicada (`@media print`):
-  * Oculta automaticamente menus laterais, alternadores, botões interativos e modais.
+  * Oculta menus laterais, alternadores, botões interativos e modais.
   * Formata a ficha para folha A4 com alto contraste.
-  * Inclui uma tabela completa com os 10 multiplicadores municipais no documento impresso.
+  * Inclui a tabela completa com os 10 multiplicadores municipais no documento impresso.
 
-### 5. Seletor Suspenso Flutuante e Faixa de KPIs Clicáveis
-* **Seletor Suspenso:** Permite trocar rapidamente de município sem poluir a tela com colunas laterais fixas, contando com busca em tempo real e setas anterior/próximo (`<` e `>`).
+### 5. Seletor de Municípios e Faixa de KPIs Clicáveis
+* **Seletor Suspenso:** permite alternar rapidamente entre os municípios com busca em tempo real e navegação anterior/próximo (`<` e `>`).
 * **KPIs Clicáveis:** 4 cartões no topo que funcionam como filtros de 1 clique:
   1. *Municípios na Carteira* (40 municípios).
   2. *Pontos de Atenção* (filtra prefeituras com pendências críticas).
