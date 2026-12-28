@@ -11,7 +11,7 @@ Plataforma executiva de governança e acompanhamento de carteira para programas 
 
 ## Propósito da Aplicação
 
-O sistema organiza o acompanhamento simultâneo de **40 municípios brasileiros** e **400 lideranças locais** (10 multiplicadores por município), estruturando a jornada de transformação digital e inteligência artificial nas prefeituras.
+O sistema organiza o acompanhamento simultâneo de **40 municípios brasileiros** e **400 lideranças locais** (10 multiplicadores por município), estruturando a jornada de modernização administrativa e inteligência artificial nas prefeituras.
 
 ---
 

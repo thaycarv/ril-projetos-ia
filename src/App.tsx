@@ -37,7 +37,7 @@ function ProgramApp() {
           <MunicipalityDetailView />
         )}
         <footer className="app-inspiration-note">
-          Projeto conceitual inspirado no programa Governos na Era da IA (RIL).
+          Projeto conceitual inspirado no programa Governos na Era da IA.
         </footer>
       </div>
     </div>
