@@ -879,10 +879,10 @@ export function MunicipalityDetailView() {
               <p>
                 <strong>Avaliação de Engajamento e Prontidão Local: </strong>
                 {selectedMunicipality.maturityLevel === 'iniciante'
-                  ? `O município de ${selectedMunicipality.name} demonstra alinhamento institucional com a coordenação local e assiduidade de ${selectedMunicipality.biweeklyMeeting.attendanceRate}% nos encontros de facilitação. O plano de ação prioriza a estruturação dos repositórios municipais e salvaguardas éticas de LGPD antes da liberação de soluções abertas de inteligência artificial.`
+                  ? `O município de ${selectedMunicipality.name} registra ${selectedMunicipality.biweeklyMeeting.attendanceRate}% de presença nos encontros quinzenais com a coordenação local. O plano prioriza organizar a base de dados municipal e validar as regras de LGPD antes de colocar novos casos de uso de IA em operação.`
                   : selectedMunicipality.maturityLevel === 'intermediario'
-                  ? `O município de ${selectedMunicipality.name} apresenta maturidade intermediária consistente (${selectedMunicipality.biweeklyMeeting.attendanceRate}% de presença), com equipes capacitadas para automação de rotinas no serviço público e homologação de casos de uso prioritários.`
-                  : `O município de ${selectedMunicipality.name} atua como polo multiplicador da rede municipal, com governança de dados estruturada e alta taxa de multiplicação interna (${selectedMunicipality.multiplicationProgress}%). Prontidão plena para compartilhamento de evidências entre governos.`
+                  ? `O município de ${selectedMunicipality.name} registra ${selectedMunicipality.biweeklyMeeting.attendanceRate}% de presença nos encontros e já conta com equipe treinada para automatizar rotinas administrativas e validar os casos de uso prioritários.`
+                  : `O município de ${selectedMunicipality.name} alcançou ${selectedMunicipality.multiplicationProgress}% de multiplicação interna, com governança de dados em operação e resultados documentados para troca de boas práticas com outras prefeituras.`
                 }
               </p>
             </div>
